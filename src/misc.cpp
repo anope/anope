@@ -524,11 +524,11 @@ bool LineWrapper::GetLine(Anope::string &out)
 						break;
 					}
 
-					auto color = text.substr(start, idx - start + 1);
-					toggle_formatting(color);
-					out.append(color);
 				}
 
+				auto color = text.substr(start, idx - start + 1);
+				toggle_formatting(color);
+				out.append(color);
 				break;
 			}
 
@@ -584,7 +584,7 @@ bool LineWrapper::GetLine(Anope::string &out)
 			last_space = idx;
 
 		text.erase(0, last_space + 1);
-		out.erase(last_space);
+		out.erase(std::min(last_space, out.length()));
 	}
 	else
 	{

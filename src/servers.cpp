@@ -127,7 +127,10 @@ Server::Server(Server *up, const Anope::string &sname, const Anope::string &desc
 					ChannelMode *cm = ModeManager::FindChannelModeByName(mode);
 					if (!cm || cm->type != MODE_LIST)
 						continue;
-					ModeManager::StackerAdd(c->WhoSends(), c, cm, true, data);
+
+					auto mdata = data;
+					auto *wcm = cm->Wrap(mdata.value);
+					ModeManager::StackerAdd(c->WhoSends(), c, wcm, true, mdata);
 				}
 
 				if (!c->topic.empty() && !c->topic_setter.empty())

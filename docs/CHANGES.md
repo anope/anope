@@ -1,5 +1,23 @@
 # Anope Change Log
 
+## Anope 2.1.29 (2026-12-12)
+
+### Breaking Changes
+
+* Removed the regex_tre module. TRE is largely unmaintained and there are better regex modules included (such as regex_stdlib) that users can migrate to.
+
+### General Changes
+
+* Allowed clearing the description of an access entry.
+
+* Fixed not replacing non-breaking spaces in RPC output.
+
+* Fixed showing superadmin in the OperServ help when it is disabled.
+
+* Fixed wrapping extbans when relinking after a connection loss.
+
+* Updated the Windows dependencies.
+
 ## Anope 2.1.28 (2026-11-21)
 
 ### Security Changes

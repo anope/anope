@@ -1,12 +1,12 @@
-# Last updated: 2026-05-16
+# Last updated: 2026-12-12
 
 [requires]
 argon2/20190702
-libgettext/0.26
+libgettext/1.0
 libmysqlclient/8.1.0
-openssl/3.6.2
-pcre2/10.44
-sqlite3/3.53.1
+openssl/3.6.3 # Blocked from upgrading to OpenSSL 4 by libmysqlclient.
+pcre2/10.49
+sqlite3/3.55.0
 
 [tool_requires]
 gettext/1.0

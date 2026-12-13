@@ -165,33 +165,6 @@ export ok INPUT
 
 ####
 
-TEMP_YN="n"
-if [ "$DEVEL" = "yes" ] ; then
-	TEMP_YN="y"
-fi
-echo "You are building the 2.1 development branch. This branch is not as well tested"
-echo "as the 2.0 stable branch and may have compatibility breaks without notice. Are"
-echo "you sure you want to use this version?"
-echo -n "[$TEMP_YN] "
-read YN
-if [ "$YN" ] ; then
-	if [ "$YN" = "y" ] ; then
-		DEVEL="yes"
-	else
-		DEVEL="no"
-	fi
-fi
-echo ""
-
-if [ "$DEVEL" != "yes" ] ; then
-	echo "If you are building from Git you can run \`git checkout 2.0\` to get the latest"
-	echo "stable code. Otherwise, you can download the latest 2.0 release tarball from"
-	echo "https://github.com/anope/anope/releases/latest"
-	exit 1
-fi
-
-####
-
 ok=0
 echo "In what directory should Anope be installed?"
 while [ $ok -eq 0 ] ; do

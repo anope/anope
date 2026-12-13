@@ -1,10 +1,18 @@
 # Anope Change Log
 
-## Anope 2.1.29 (2026-12-12)
+## Anope 2.1.29 (2026-12-13)
 
 ### Breaking Changes
 
 * Removed the regex_tre module. TRE is largely unmaintained and there are better regex modules included (such as regex_stdlib) that users can migrate to.
+
+* Removed the webcpanel module. This module was extremely buggy and Anope is not really designed to handle the level and kind of HTTP requests that modern web applications get. Now the JSON-RPC interface exists it is possible for an external application to communicate with Anope making it unnecessary for the webcpanel module to be directly integrated.
+
+### Security Changes
+
+* Fixed a crash caused by parsing hex colours when splitting a message to send.
+
+Many thanks to Dickson Wu for reporting this vulnerability and providing a patch.
 
 ### General Changes
 

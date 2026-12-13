@@ -216,10 +216,10 @@ class CoreExport Socket
 {
 protected:
 	/* Socket FD */
-	int sock;
+	int sock = -1;
 
 	/* The family of this socket FD */
-	int family;
+	int family = AF_UNSPEC;
 
 public:
 	std::bitset<SF_SIZE> flags;
@@ -228,7 +228,7 @@ public:
 	sockaddrs bindaddr;
 
 	/* I/O functions used for this socket */
-	SocketIO *io;
+	SocketIO *io = nullptr;
 
 	/** Empty constructor, should not be called.
 	 */

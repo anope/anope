@@ -228,7 +228,7 @@ Serializable *NickAlias::Type::Unserialize(Serializable *obj, Serialize::Data &d
 	// End 1.9 compatibility.
 
 	// Begin 2.0 compatibility.
-	if (na->registered < na->nc->registered)
+	if (!na->nc->registered || na->registered < na->nc->registered)
 		na->nc->registered = na->registered;
 	// End 2.0 compatibility.
 

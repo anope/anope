@@ -475,7 +475,8 @@ bool LineWrapper::GetLine(Anope::string &out)
 	{
 		if (current_length >= max_length)
 		{
-			for (const auto &uf : uncertain_formatting)
+			auto formatting_to_toggle = uncertain_formatting;
+			for (const auto &uf : formatting_to_toggle)
 				toggle_formatting(uf);
 
 			forced_linebreak = true;

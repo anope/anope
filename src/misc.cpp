@@ -439,7 +439,7 @@ bool LineWrapper::GetLine(Anope::string &out)
 
 	// Formatting characters prepended to output. Character n in text will be
 	// located at index n + prepended_chars in out.
-	const size_t prepended_chars = formatting.size();
+	const auto prepended_chars = formatting.size();
 
 	// The current printable length of the output.
 	size_t current_length = 0;

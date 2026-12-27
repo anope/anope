@@ -138,7 +138,7 @@ Key                   | Type           | Description
 }
 ```
 
-## `anope.commands`
+## `anope.command`
 
 Executes the specified command.
 

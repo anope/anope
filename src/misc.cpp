@@ -437,13 +437,17 @@ bool LineWrapper::GetLine(Anope::string &out)
 	for (const auto &fmt : formatting)
 		out.append(fmt);
 
+	// Formatting characters prepended to output. Character n in text will be
+	// located at index n + prepended_chars in out.
+	const auto prepended_chars = formatting.size();
+
 	// The current printable length of the output.
 	size_t current_length = 0;
 
 	// Whether a newline was encountered or we hit the max line length.
 	bool forced_linebreak = false;
 
-	// The index of the last space we can split on.
+	// The index of the last space in the input string we can split on.
 	size_t last_space = 0;
 
 	// Formatting which has been seen since the last space.
@@ -584,7 +588,7 @@ bool LineWrapper::GetLine(Anope::string &out)
 			last_space = idx;
 
 		text.erase(0, last_space + 1);
-		out.erase(std::min(last_space, out.length()));
+		out.erase(std::min(last_space + prepended_chars, out.length()));
 	}
 	else
 	{

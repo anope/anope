@@ -1,5 +1,21 @@
 # Anope Change Log
 
+## Anope 2.2.0-rc1 (2026-12-31)
+
+### Security Changes
+
+* Fixed a crash caused by an iterator invalidation in the line wrapping code.
+
+### General Changes
+
+* Fixed not setting the account registration time when upgrading a database from 2.0.
+
+* Fixed skipping characters from a line wrapped message when the new line starts with wrapped formatting characters.
+
+* Silenced a harmless compiler warning about uninitialised variables in `socket.cpp`.
+
+* Updated the vendored libraries.
+
 ## Anope 2.1.29 (2026-12-13)
 
 ### Breaking Changes

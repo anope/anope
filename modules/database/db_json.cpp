@@ -202,8 +202,8 @@ private:
 			return; // Nothing to backup.
 
 		auto &modconf = Config->GetModule(this);
-		auto daily_backups = modconf.Get<size_t>("daily_backups", "7");
-		auto monthly_backups = modconf.Get<size_t>("monthly_backups", "3");
+		auto daily_backups = modconf.Get<size_t>("daily_backups", "14");
+		auto monthly_backups = modconf.Get<size_t>("monthly_backups", "6");
 		if (!daily_backups && !monthly_backups)
 			return; // No backups.
 

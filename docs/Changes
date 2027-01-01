@@ -1,6 +1,9 @@
 Anope Version 2.0.22-git
 --------------------
-No significant changes.
+Fixed added channel modes on Charybdis.
+Fixed the webcpanel module not checking for the MEMO privilege when showing channel memos.
+Fixed the webcpanel module not checking module restrictions before changing an account's email address.
+Marked some modules that have been removed in the next release as deprecated.
 
 Anope Version 2.0.21
 --------------------

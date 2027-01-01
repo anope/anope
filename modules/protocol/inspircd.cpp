@@ -983,11 +983,11 @@ public:
 		{
 			// For the history mode, the part after the ':' is a duration and it
 			// can be in the user friendly "1d3h20m" format, make sure we accept that
-			return Anope::DoTime(rest) <= 0;
+			return Anope::DoTime(rest) > 0;
 		}
 		else
 		{
-			return Anope::Convert(rest, 0) <= 0;
+			return Anope::Convert(rest, 0) > 0;
 		}
 	}
 };
@@ -1003,7 +1003,7 @@ public:
 		if (value.empty())
 			return false; // empty param is never valid
 
-		return Anope::Convert<int>(value, 0) <= 0;
+		return Anope::Convert<int>(value, 0) > 0;
 	}
 };
 

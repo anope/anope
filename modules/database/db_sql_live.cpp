@@ -1,6 +1,6 @@
 /*
  *
- * (C) 2012-2026 Anope Team
+ * (C) 2012-2027 Anope Team
  * Contact us at team@anope.org
  *
  * Please read COPYING and README for further details.
